@@ -18,7 +18,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview",
+    "preview": "npm run build && wrangler dev",
     "check": "astro check",
     "audit:prod": "npm audit --omit=dev --audit-level=high --registry=https://registry.npmjs.org",
     "check:callout": "node ./scripts/check-callout.mjs",
@@ -28,9 +28,12 @@
     "font:charset": "node ./scripts/font-charset.mjs",
     "font:subset": "node ./scripts/font-subset.mjs",
     "font:build": "npm run font:charset && npm run font:subset",
-    "new:bit": "node ./scripts/new-bit.mjs"
+    "new:bit": "node ./scripts/new-bit.mjs",
+    "deploy": "npm run build && wrangler deploy",
+    "cf-typegen": "wrangler types"
   },
   "dependencies": {
+    "@astrojs/cloudflare": "^12.6.12",
     "@astrojs/rss": "^4.0.12",
     "@astrojs/sitemap": "^3.7.0",
     "astro": "^5.16.9"
@@ -45,7 +48,8 @@
     "remark-directive": "^4.0.0",
     "ttf2woff2": "^8.0.0",
     "typescript": "^5.9.3",
-    "unist-util-visit": "^5.0.0"
+    "unist-util-visit": "^5.0.0",
+    "wrangler": "^4.68.1"
   },
   "overrides": {
     "fast-xml-parser": "^5.3.4",

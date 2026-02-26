@@ -8,6 +8,8 @@ import remarkCallout from './src/plugins/remark-callout.mjs';
 import shikiToolbar from './src/plugins/shiki-toolbar.mjs';
 import { site, hasSiteUrl } from './site.config.mjs';
 
+import cloudflare from '@astrojs/cloudflare';
+
 const getSchemaAttrs = (tagName) => {
   const attrs = defaultSchema.attributes?.[tagName];
   return Array.isArray(attrs) ? attrs : [];
@@ -102,11 +104,14 @@ const sanitizeSchema = {
 export default defineConfig({
   // Required for RSS generation. Prefer SITE_URL; fallback keeps build passing.
   site: site.url,
+
   integrations: hasSiteUrl ? [sitemap()] : [],
   trailingSlash: 'always',
+
   build: {
     inlineStylesheets: 'always'
   },
+
   vite: {
     resolve: {
       alias: {
@@ -114,6 +119,7 @@ export default defineConfig({
       }
     }
   },
+
   markdown: {
     remarkPlugins: [remarkDirective, remarkCallout],
     rehypePlugins: [rehypeRaw, [rehypeSanitize, sanitizeSchema]],
@@ -124,5 +130,7 @@ export default defineConfig({
       },
       transformers: [shikiToolbar()]
     }
-  }
+  },
+
+  adapter: cloudflare()
 });
